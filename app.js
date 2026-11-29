@@ -660,7 +660,7 @@ checkoutWpBtn.addEventListener("click", () => {
     `*Subtotal lista / ${liveConfig.cantidadCuotas} cuotas:* ${money.format(subtotal)}`,
     `*Total con transferencia (${Math.round(liveConfig.descuentoTransferencia * 100)}% OFF):* ${money.format(totalTransferencia)}`,
     "",
-    "¿Me confirman stock y coordinación de entrega?"
+    "¿Me confirman para coordinar el pago y la entrega?"
   ].join("\n");
 
   const url = `https://wa.me/${liveConfig.telefonoWhatsapp}?text=${encodeURIComponent(mensaje)}`;

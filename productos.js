@@ -541,7 +541,7 @@ export const PRODUCTOS = [
     precioAnterior: 42000,
     destacado: false,
     stock: true,
-    recomendadoId: "",
+    recomendadoId: "juguetes-basta",
     imagen: "img/juguetes/mini_metegol.webp",
     variantes: []
   },
@@ -697,5 +697,28 @@ export const PRODUCTOS = [
     `INCLUYE:
     Dos microfonos con pinza
     Conexion por USB-C`
+  },
+  {
+    id:"fibrones-touch",
+    nombre:"Fibrones doble punta TOUCH",
+    categoria:"Escolar",
+    precio: 13900,
+    precioAnterior: null,
+    destacado: false,
+    stock: true,
+    recomendadoId: "creadores-aro-rgb",
+    imagen:"img/escolar/fibrones_touch.webp",
+    imagenes:[
+      "img/escolar/fibrones_touch.webp",
+      "img/escolar/fibrones_touch2.webp",
+      "img/escolar/fibrones_touch3.webp",
+      "img/escolar/fibrones_touch4.webp",
+    ],
+    variantes:[
+      {nombre: "24 unidades", precioExtra: 0},
+      {nombre: "48 unidades", precioExtra: 8600},
+      {nombre: "60 unidades", precioExtra: 11100},
+      {nombre: "80 unidades", precioExtra: 16100},
+    ]
   }
 ];

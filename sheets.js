@@ -128,7 +128,7 @@ export async function cargarDatosTienda() {
         .filter((r) => r.id && r.nombre)
         .map((r) => {
           const galeria = r.imagenes
-            ? r.imagenes.split(",").map((u) => u.trim()).filter(Boolean)
+            ? r.imagenes.split(/[\n,]+/).map((u) => u.trim()).filter(Boolean)
             : [];
           if (r.imagen && !galeria.includes(r.imagen)) {
             galeria.unshift(r.imagen);
