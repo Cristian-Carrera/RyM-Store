@@ -34,6 +34,7 @@ const searchInput = document.getElementById("searchInput");
 const detailPrevImgBtn = document.getElementById("detailPrevImgBtn");
 const detailNextImgBtn = document.getElementById("detailNextImgBtn");
 const detailImgCounter = document.getElementById("detailImgCounter");
+const heroOfertaBtn = document.getElementById("heroOfertaBtn");
 
 // Carrito DOM
 const openCartBtn = document.getElementById("openCartBtn");
@@ -131,13 +132,25 @@ categoriesList.addEventListener("scroll", updateCategoryArrows, { passive: true 
 window.addEventListener("resize", updateCategoryArrows, { passive: true });
 
 function getFilteredProducts() {
-  const term = state.busqueda.trim().toLowerCase();
+  const normalize = (str) =>
+    String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+  const term = normalize(state.busqueda.trim());
   return liveProductos.filter((prod) => {
     if (!prod.stock) return false;
-    const matchSearch = !term || prod.nombre.toLowerCase().includes(term) || prod.categoria.toLowerCase().includes(term);
+    const matchSearch = 
+      !term || 
+      normalize(prod.nombre).includes(term) || 
+      normalize(prod.categoria).includes(term);
     if (!matchSearch) return false;
     if (term) return true; // Si busca por texto, busca en todo el catálogo
     if (state.categoriaActiva === "Destacados") return prod.destacado;
+    if (state.categoriaActiva === "Ofertas") {
+      return Boolean(prod.precioAnterior && prod.precioAnterior > prod.precio);
+    }
     return prod.categoria === state.categoriaActiva;
   });
 }
@@ -682,6 +695,22 @@ searchInput.addEventListener("input", (e) => {
   renderProducts();
 });
 
+if (heroOfertaBtn) {
+  heroOfertaBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    state.busqueda = "";
+    searchInput.value = "";
+    state.categoriaActiva = "Ofertas";
+    renderCategories();
+    renderProducts();
+
+    document.getElementById("catalogo")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
 function openProductFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("producto");
@@ -690,6 +719,56 @@ function openProductFromUrl() {
   const producto = liveProductos.find((p) => p.id === productId && p.stock);
   if (producto) {
     openProductModal(producto);
+  }
+}
+//Footer
+function setupFooter() {
+  const yearEl = document.getElementById("currentYear");
+  const storeNameEl = document.getElementById("footerStoreName");
+  const wpLink = document.getElementById("footerWhatsappLink");
+  const emailLink = document.getElementById("footerEmailLink");
+  const addressEl = document.getElementById("footerAddress");
+  const hoursEl = document.getElementById("footerHours");
+  const igLink = document.getElementById("footerInstagramLink");
+  const regretBtn = document.getElementById("footerRegretBtn");
+  const socialWpLink = document.getElementById("footerSocialWpLink");
+  const floatingWpBtn = document.getElementById("floatingWpBtn");
+
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  if (storeNameEl) storeNameEl.textContent = liveConfig.nombreTienda;
+  if (wpLink) {
+    wpLink.href = `https://wa.me/${liveConfig.telefonoWhatsapp}`;
+    wpLink.textContent = `WhatsApp: +${liveConfig.telefonoWhatsapp}`;
+  }
+  if (emailLink && liveConfig.emailContacto) {
+    emailLink.href = `mailto:${liveConfig.emailContacto}`;
+    emailLink.textContent = liveConfig.emailContacto;
+  }
+  if (addressEl && liveConfig.direccion) addressEl.textContent = liveConfig.direccion;
+  if (hoursEl && liveConfig.horarios) hoursEl.textContent = liveConfig.horarios;
+  if (igLink && liveConfig.instagramUrl) igLink.href = liveConfig.instagramUrl;
+  if (regretBtn) {
+    const msg = `Hola ${liveConfig.nombreTienda}, quiero ejercer mi derecho de arrepentimiento sobre una compra realizada.`;
+    regretBtn.href = `https://wa.me/${liveConfig.telefonoWhatsapp}?text=${encodeURIComponent(msg)}`;
+  }
+  if (socialWpLink) {
+    socialWpLink.href = `https://wa.me/${liveConfig.telefonoWhatsapp}`
+  }
+  if (floatingWpBtn) {
+    floatingWpBtn.href = `https://wa.me/${liveConfig.telefonoWhatsapp}`;
+  }
+
+  // Modal Legal
+  const legalDialog = document.getElementById("legalDialog");
+  const openLegalBtn = document.getElementById("openLegalModalBtn");
+  const closeLegalBtn = document.getElementById("closeLegalBtn");
+
+  if (legalDialog && openLegalBtn && closeLegalBtn) {
+    openLegalBtn.addEventListener("click", () => legalDialog.showModal());
+    closeLegalBtn.addEventListener("click", () => legalDialog.close());
+    legalDialog.addEventListener("click", (e) => {
+      if (e.target === legalDialog) legalDialog.close();
+    });
   }
 }
 
@@ -708,6 +787,7 @@ async function init() {
   renderProducts();
   renderCart();
   openProductFromUrl();
+  setupFooter();
 }
 
 init();

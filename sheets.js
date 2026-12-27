@@ -120,6 +120,10 @@ export async function cargarDatosTienda() {
       if (map.categorias) {
         categoriasFinal = map.categorias.split(",").map((c) => c.trim()).filter(Boolean);
       }
+      if (map.emailContacto) configFinal.emailContacto = map.emailContacto;
+      if (map.direccion) configFinal.direccion = map.direccion;
+      if (map.horarios) configFinal.horarios = map.horarios;
+      if (map.instagramUrl) configFinal.instagramUrl = map.instagramUrl;
     }
 
     if (productosCsv) {

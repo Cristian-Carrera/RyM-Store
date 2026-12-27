@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html lang="es-AR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RYM Store | Deco, Bazar & Espejos</title>
   <meta name="description" content="Todo para vos y tu hogar. Espejos LED, deco, bazar, textil y tecnología. Envíos desde Córdoba Capital.">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://rym-store.netlify.app/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="img/logo/logotipo.webp">
+  <link rel="apple-touch-icon" href="img/logo/logotipo.webp">
+
   <!-- Open Graph / Vista previa al compartir -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
@@ -13,16 +21,74 @@
   <meta property="og:title" content="RYM Store | Deco, Bazar & Espejos">
   <meta property="og:description" content="Todo para vos y tu hogar. Espejos LED, deco, bazar, textil y tecnología. Envíos desde Córdoba Capital.">
   <meta property="og:image" content="https://rym-store.netlify.app/img/logo/logotipo.webp">
-  <!-- Twitter / X Card --> 
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image:alt" content="Logo de RYM Store">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RYM Store | Deco, Bazar & Espejos">
   <meta name="twitter:description" content="Todo para vos y tu hogar. Espejos LED, deco, bazar, textil y tecnología. Envíos desde Córdoba Capital.">
   <meta name="twitter:image" content="https://rym-store.netlify.app/img/logo/logotipo.webp">
 
+  <!-- Datos estructurados para Google (SEO local) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "RYM Store",
+      "url": "https://rym-store.netlify.app/",
+      "image": "https://rym-store.netlify.app/img/logo/logotipo.webp",
+      "description": "Todo para vos y tu hogar. Espejos LED, deco, bazar, textil y tecnología. Envíos desde Córdoba Capital.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Córdoba",
+        "addressRegion": "Córdoba",
+        "addressCountry": "AR"
+      }
+    }
+  </script>
+
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
+
 <body>
+  <!-- Marquee -->
+  <div class="announcement-bar">
+    <div class="marquee-track">
+      <!-- Primer bloque -->
+      <div class="marquee-content">
+        <span>ENVÍOS A TODO EL PAÍS</span>
+        <span class="separator">•</span>
+        <span>15% OFF PAGANDO POR TRANSFERENCIA</span>
+        <span class="separator">•</span>
+        <span>CONSULTÁ STOCK POR WHATSAPP</span>
+        <span class="separator">•</span>
+        <span>ENVÍOS A TODO EL PAÍS</span>
+        <span class="separator">•</span>
+        <span>15% OFF PAGANDO POR TRANSFERENCIA</span>
+        <span class="separator">•</span>
+        <span>CONSULTÁ STOCK POR WHATSAPP</span>
+        <span class="separator">•</span>
+      </div>
+      <!-- Segundo bloque (idéntico al primero para crear el efecto loop infinito) -->
+      <div class="marquee-content" aria-hidden="true">
+        <span>ENVÍOS A TODO EL PAÍS</span>
+        <span class="separator">•</span>
+        <span>15% OFF PAGANDO POR TRANSFERENCIA</span>
+        <span class="separator">•</span>
+        <span>CONSULTÁ STOCK POR WHATSAPP</span>
+        <span class="separator">•</span>
+        <span>ENVÍOS A TODO EL PAÍS</span>
+        <span class="separator">•</span>
+        <span>15% OFF PAGANDO POR TRANSFERENCIA</span>
+        <span class="separator">•</span>
+        <span>CONSULTÁ STOCK POR WHATSAPP</span>
+        <span class="separator">•</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Menu -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -63,7 +129,30 @@
     </nav>
   </header>
 
-  <main class="container main-content">
+  <!-- Hero promocional -->
+  <section class="hero-promo">
+    <img 
+      src="URL_DE_TU_IMAGEN_EN_IMGBB_O_LOCAL" 
+      alt="Especial Día del Padre en RyM Store" 
+      class="hero-bg"
+    >
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">ESPECIAL FESTIVIDADES</span>
+      <h2 class="hero-title">BLACK FRIDAY</h2>
+      <p class="hero-badge">HASTA 30% OFF · STOCK LIMITADO</p>
+      <p class="hero-subtext">Envíos en el día y atención personalizada por WhatsApp.</p>
+      <a href="#catalogo" id="heroOfertaBtn" class="hero-cta">Ver ofertas</a>
+    </div>
+  </section>
+
+  <!-- Franja opcional debajo del banner -->
+  <div class="promo-strip">
+    <strong>15% OFF ADICIONAL</strong> pagando por transferencia
+  </div>
+
+  <main id="catalogo" class="container main-content">
     <section aria-labelledby="catalogHeading">
       <div class="section-header">
         <h2 id="catalogHeading" class="section-title">Destacados</h2>
@@ -73,9 +162,182 @@
       <div id="productsGrid" class="products-grid"></div>
       <p id="emptyState" class="empty-state" hidden>No encontramos productos con ese filtro. Probá con otra palabra.</p>
     </section>
+    
+     <!-- Bloque "Sobre nosotros" -->
+     <section class="about-section" aria-labelledby="aboutHeading">
+       <div class="about-grid">
+         <div class="about-media">
+           <img
+             src="img/logo/logotipo.webp"
+             alt="RYM Store - Deco, Bazar y Espejos en Córdoba"
+             class="about-img"
+             loading="lazy"
+           >
+          </div>
+          <div class="about-content">
+            <span class="about-eyebrow">Sobre nosotros</span>
+            <h2 id="aboutHeading" class="about-title">Todo para vos y tu hogar, desde Córdoba Capital</h2>
+            <p class="about-text">
+              En <strong>RYM Store</strong> seleccionamos espejos LED, deco, bazar, textil y tecnología pensados para transformar tus espacios sin complicarte. Te asesoramos de forma directa por WhatsApp para que elijas la medida, el modelo y el medio de pago que mejor te quede.
+            </p>
+          </div>
+       </div>
+     </section>
+
+     <!-- Preguntas frecuentes -->
+     <section class="faq-section" aria-labelledby="faqHeading">
+       <h2 id="faqHeading" class="section-title faq-title">Preguntas frecuentes</h2>
+
+       <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Hacen envíos a todo el país?</summary>
+            <p>Sí, realizamos entregas en Córdoba Capital y envíos a todo el país. Consultanos por WhatsApp con tu código postal para cotizar el envío.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuánto demoran los espejos por encargo?</summary>
+            <p>Los espejos a medida o con sistema LED personalizado tienen una demora aproximada de 7 a 10 días hábiles. Los productos con stock inmediato se coordinan en el día.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué medios de pago aceptan?</summary>
+            <p>Podés abonar por transferencia bancaria (con 15% OFF) o con tarjeta en hasta 3 cuotas sin interés sobre el precio de lista.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo funciona el pedido por WhatsApp?</summary>
+            <p>Agregás los productos que te gustan al carrito, tocás "Finalizar pedido por WhatsApp" y se te arma el mensaje listo con el detalle y el total para que solo tengas que enviarlo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo cambiar o devolver un producto?</summary>
+            <p>Sí, tenés 10 días corridos desde que recibís tu compra para cambios o devoluciones (el producto debe estar sin uso y en su empaque original). Los espejos a medida solo tienen cambio por falla de fabricación.</p>
+          </details>
+        </div>
+     </section>
   </main>
 
-  <!-- Modal nativo de Vista Detallada de Producto -->
+  <!--footer-->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <!-- Columna 1: Marca-->
+       <div class="footer-col">
+        <div class="footer-brand">
+          <img src="img/logo/logotipo.webp" alt="RYM Store" width="40" height="40" class="brand-logo">
+          <div>
+            <h2 class="footer-brand-title">RYM Store</h2>
+            <p class="footer-brand-subtitle">Deco, Bazar & Espejos</p>
+          </div>        
+        </div>
+        <p class="footer-text">
+          Todo para vos y tu hogar. Envíos desde Córdoba Capital.
+        </p>
+       </div>
+    
+
+    <!-- Columna 2:Contacto-->
+    <div class="footer-col">
+      <h3 class="footer-heading">Contacto</h3>
+      <ul class="footer-list">
+        <li>
+          <a id="footerWhatsappLink" href="https://wa.me/5493517034222" target="_blank" rel="noopener noreferrer">
+            Whatsapp: +54 9 351 7034222
+          </a>
+        </li>
+        <li>
+          <a id="footerEmailLink" href="mailto:contacto@rymstore.com.ar">
+            contacto@rymstore.com.ar
+          </a>
+        </li>
+        <li id="footerAddress" class="footer-muted">Córdoba, Córdoba, Argentina</li>
+        <li id="footerHours" class="footer-muted">Lunes a Sábado de 9:00 hs a 20:00 hs y Domingos de 9:00 hs a 12:00hs</li>
+      </ul>
+     </div>
+
+     <!-- Columna 3: Redes y Legales-->
+      <div class="footer-col">
+        <h3 class="footer-heading">Redes & Legal</h3>
+        <ul class="footer-list">
+          <li class="footer-socials" aria-label="Redes sociales">
+            <!-- Instagram -->
+            <a id="footerInstagramLink" href="https://www.instagram.com/rym.store.ar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- WhatsApp -->
+            <a id="footerSocialWpLink" href="https://wa.me/5493517034222" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </a>
+
+            <!-- TikTok -->
+            <a id="footerTiktokLink" href="https://www.tiktok.com/@rym.store.ar?_r=1&_t=ZS-94xvepssedl" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a id="footerFacebookLink" href="https://www.facebook.com/profile.php?id=61582577440910" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <button type="button" id="openLegalModalBtn" class="footer-link-btn">
+              Cambios, devoluciones y privacidad
+            </button>
+          </li>
+          <li>
+            <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener noreferrer">
+              Defensa del Consumidor
+            </a>
+          </li>
+          <li class="footer-regret-wrap">
+            <a id="footerRegretBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-regret">
+              Botón de arrepentimiento
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="currentYear">2026</span> <span id="footerStoreName">RYM Store</span>. Todos los derechos reservados.</p>
+        <p class="footer-legal-note">
+          Precios expresados en pesos argentinos (ARS). Las imagenes son ilustrativas.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal con información legal -->
+  <dialog id="legalDialog" class="legal-dialog" aria-labelledby="legalDialogTitle">
+    <div class="legal-dialog-content">
+      <div class="legal-dialog-header">
+        <h2 id="legalDialogTitle">Información legal y políticas</h2>
+        <button type="button" id="closeLegalBtn" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="legal-dialog-body">
+        <h3>Cambios y devoluciones</h3>
+        <p>Los cambios se realizan dentro de los 10 días corridos de recibido el pedido, siempre que el producto se encuentre sin uso y en su empaque original. Los productos a medida o por encargo (ej. espejos personalizados) no tienen cambio salvo falla de fabricación.</p>
+        <h3>Derecho de arrepentimiento (Ley 24.240)</h3>
+        <p>Si realizaste una compra online, podés cancelar la operación sin cargo dentro de los 10 días corridos desde la entrega utilizando el botón de arrepentimiento o escribiéndonos por WhatsApp.</p>
+        <h3>Privacidad de datos</h3>
+        <p>Este sitio no almacena tarjetas ni datos personales en servidores propios. Tu carrito se guarda únicamente en tu navegador (localStorage) y la coordinación del pedido se realiza de forma directa por WhatsApp.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal de vista detallada del producto -->
   <dialog id="productDialog" class="product-dialog" aria-labelledby="detailTitle">
     <div class="detail-layout">
       <button type="button" id="closeDetailBtn" class="detail-close-btn" aria-label="Cerrar vista de producto">✕</button>
@@ -137,7 +399,7 @@
     </div>
   </dialog>
 
-  <!-- Backdrop y Carrito Desplegable Lateral -->
+  <!-- Backdrop y Carrito desplegable lateral -->
   <div id="cartBackdrop" class="cart-backdrop" hidden></div>
 
   <aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
@@ -146,7 +408,7 @@
       <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">✕</button>
     </div>
 
-    <!-- 2. Barra condicional de envío gratis -->
+    <!--  Barra condicional de envío gratis -->
     <div id="shippingBarWrap" class="shipping-bar-wrap" hidden>
       <p id="shippingText" class="shipping-text"></p>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shippingProgressBar">
@@ -158,7 +420,7 @@
     <div class="drawer-body">
       <div id="cartItemsList" class="cart-items-list" aria-live="polite"></div>
 
-      <!-- 3. Producto recomendado (1 solo, con agregar de un toque) -->
+      <!--  Producto recomendado (1 solo, para agregar de un toque) -->
       <section id="crossSellBox" class="cross-sell-box" aria-label="Completá tu pedido" hidden>
         <p class="cross-sell-label">Completá tu pedido</p>
         <div class="cross-sell-card">
@@ -172,7 +434,7 @@
       </section>
     </div>
 
-    <!-- 4. Footer fijo abajo con cuotas, transferencia y botón seguro -->
+    <!--  Footer fijo abajo con cuotas, transferencia y botón seguro -->
     <div id="drawerFooter" class="drawer-footer" hidden>
       <div class="totals-breakdown">
         <div class="total-row">
@@ -192,5 +454,20 @@
       </button>
     </div>
   </aside>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    id="floatingWpBtn"
+    href="https://wa.me/5493517034222?text=Hola%20RYM%20Store!%20Tengo%20una%20consulta%20sobre%20un%20producto."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wp-float"
+    aria-label="Escribinos por WhatsApp"
+    title="Escribinos por WhatsApp"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
 </body>
 </html>
