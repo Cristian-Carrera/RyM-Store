@@ -1566,8 +1566,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .marquee-track {
+    animation: 27s !important;
+    transition: none !important;
+  }
+  .announcement-bar {
+    overflow-x: auto;
   }
 }
