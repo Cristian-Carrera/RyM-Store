@@ -106,8 +106,11 @@ function renderCategories() {
     btn.setAttribute("aria-pressed", String(state.categoriaActiva === cat));
     btn.addEventListener("click", () => {
       state.categoriaActiva = cat;
+      state.busqueda = ""; //Limpia la búsqueda si elige una categoría
+      searchInput.value = "";
       renderCategories();
       renderProducts();
+      scrollToCatalog();
     });
     categoriesList.appendChild(btn);
   });
@@ -233,6 +236,31 @@ function renderProducts() {
     productsGrid.appendChild(card);
   });
 }
+
+function scrollToCatalog() {
+  const catalogEl = document.getElementById("catalogo");
+  if (!catalogEl) return;
+
+  // Calcula dinámicamente la altura del header sticky para no tapar el título
+  const header = document.querySelector(".site-header");
+  const offset = header ? header.offsetHeight + 12 : 0;
+  const top = catalogEl.getBoundingClientRect().top + window.scrollY - offset;
+
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: "smooth"
+  });
+}
+
+function updateHeaderHeight() {
+  const header = document.querySelector(".site-header");
+  if (header) {
+    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  }
+}
+
+window.addEventListener("load", updateHeaderHeight);
+window.addEventListener("resize", updateHeaderHeight, { passive: true });
 
 function triggerAddFeedback(button) {
   const originalText = button.textContent;
@@ -690,10 +718,27 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+let searchScrollTimer;
+
 searchInput.addEventListener("input", (e) => {
   state.busqueda = e.target.value;
   renderProducts();
+
+  clearTimeout(searchScrollTimer);
+  if (state.busqueda.trim().length > 0) {
+    searchScrollTimer = setTimeout(() => {
+      scrollToCatalog();
+    }, 500);
+  }
 });
+
+// Si el usuario aprieta Enter / "Buscar" en el teclado del celular, baja al instante
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && state.busqueda.trim().length > 0) {
+    clearTimeout(searchScrollTimer); // Cierra el teclado virtual para ver los productos
+    scrollToCatalog();
+  }
+})
 
 if (heroOfertaBtn) {
   heroOfertaBtn.addEventListener("click", (e) => {
@@ -703,11 +748,7 @@ if (heroOfertaBtn) {
     state.categoriaActiva = "Ofertas";
     renderCategories();
     renderProducts();
-
-    document.getElementById("catalogo")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    scrollToCatalog();
   });
 }
 
@@ -772,11 +813,89 @@ function setupFooter() {
   }
 }
 
+function setupFaqAccordion() {
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach((details) => {
+    const summary = details.querySelector("summary");
+    const content = details.querySelector("p");
+    if (!summary || !content) return;
+
+    // Envuelve el párrafo para animar su altura de forma limpia
+    const wrapper = document.createElement("div");
+    wrapper.className = "faq-answer";
+    content.parentNode.insertBefore(wrapper, content);
+    wrapper.appendChild(content);
+
+    let animation = null;
+    let isClosing = false;
+    let isExpanding = false;
+
+    summary.addEventListener("click", (e) => {
+      e.preventDefault();
+      wrapper.style.overflow = "hidden";
+
+      if (isClosing || !details.open) {
+        open();
+      } else if (isExpanding || details.open) {
+        shrink();
+      }
+    });
+
+    function shrink() {
+      isClosing = true;
+      const startHeight = `${wrapper.offsetHeight}px`;
+      const endHeight = "0px";
+
+      if (animation) animation.cancel();
+
+      animation = wrapper.animate(
+        { height: [startHeight, endHeight], opacity: [1, 0] },
+        { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+      );
+
+      animation.onfinish = () => onAnimationFinish(false);
+      animation.oncancel = () => (isClosing = false);
+    }
+
+    function open() {
+      details.open = true;
+      window.requestAnimationFrame(() => expand());
+    }
+
+    function expand() {
+      isExpanding = true;
+      const startHeight = "0px";
+      const endHeight = `${wrapper.scrollHeight}px`;
+
+      if (animation) animation.cancel();
+
+      animation = wrapper.animate(
+        { height: [startHeight, endHeight], opacity: [0, 1] },
+        { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+      );
+
+      animation.onfinish = () => onAnimationFinish(true);
+      animation.oncancel = () => (isExpanding = false);
+    }
+
+    function onAnimationFinish(openState) {
+      details.open = openState;
+      animation = null;
+      isClosing = false;
+      isExpanding = false;
+      wrapper.style.height = "";
+      wrapper.style.overflow = "";
+    }
+  });
+}
+
 // Inicialización
 async function init() {
   renderCategories();
   renderProducts();
   renderCart();
+  updateHeaderHeight();
 
   const datos = await cargarDatosTienda();
   liveConfig = datos.config;
@@ -788,6 +907,7 @@ async function init() {
   renderCart();
   openProductFromUrl();
   setupFooter();
+  setupFaqAccordion();
 }
 
 init();

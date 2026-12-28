@@ -213,7 +213,7 @@ export const PRODUCTOS = [
       "img/espejos/espejo_rectangular_esmerilado.webp",
       "img/espejos/espejo_rectangular_esmerilado2.webp",
       "img/espejos/espejo_rectangular_esmerilado3.webp",
-      "img/espejos/espejo_rectangular_esmerilado4.webp"
+      "img/espejos/espejo_rectangular_esmerilado4.webp",
     ],
     variantes: []
   },

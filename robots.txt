@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rym-store.alejandrocarrera434.workers.dev/sitemap.xml
